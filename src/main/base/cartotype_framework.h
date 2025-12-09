@@ -521,6 +521,7 @@ class Framework: public MNavigatorObserver
     Point RouteStart() const;
     Point RouteEnd() const;
     Result DisplayRoute(bool aEnable = true);
+    Result DisplayRouteChoices(const std::vector<std::shared_ptr<CartoTypeCore::Route>>& aRouteArray);
     Result DisplayNewRoute();
     std::shared_ptr<CartoTypeCore::Route> Route() const;
     std::unique_ptr<CartoTypeCore::Route> CreateRoute(Result& aError,const CartoTypeCore::RouteProfile& aProfile,const RouteCoordSet& aCoordSet);
@@ -683,6 +684,9 @@ class Framework: public MNavigatorObserver
     void ConvertCoordsInternal(double* aCoordArray,size_t aCoordArraySize,CoordType aFromCoordType,CoordType aToCoordType) const;
     std::vector<RoutePointInternal> CreateRoutePointArray(const RouteCoordSet& aRouteCoordSet) const;
     double ScaleForSpeed(double aSpeedInKph) const;
+    void InsertRouteObject(const MPath& aPath,const MString& aLayer,const CartoTypeCore::RouteProfile& aProfile,int aProfileNumber,
+                           double aTime,double aDistance,bool aTravelled,
+                           uint64_t& aLineId,uint64_t& aEnvelopeId);
     void InsertRouteObjects(const Point* aPos);
     void DeleteRouteObjects();
     void CreateBuiltInRouteProfileArray();

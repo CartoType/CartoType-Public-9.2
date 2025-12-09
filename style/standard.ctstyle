@@ -271,12 +271,18 @@ For more information see http://www.cartotype.com.
             <scale min='20000'>
                 <condition exp='@==1'>
                     <line fill='~color~' border='~color~' width='1.5m@6000_18m@40000,1pt'/>
+                    <condition exp='@layer=="route/choice"'>
+                        <label labelFormat='_route:profile_name": "_route:time" / "_route:distance' color='~color~' font-size='10m@6000_45m@40000,7pt,10pt' glow='white' glowWidth='1pt' priority='-21'/>
+                    </condition>
                 </condition>
             </scale>
-            <scale max='10000'>
+            <scale max='20000'>
             <condition exp='@==1'>
                 <line fill='none' width='14m,14pt'/>
                 <repeatedSymbol color='~color~' gap='5000' ref='arrow-icon'/>
+                <condition exp='@layer=="route/choice"'>
+                    <label labelFormat='_route:profile_name": "_route:time" / "_route:distance' color='~color~' font-size='10m@6000_45m@40000,7pt,10pt' glow='white' glowWidth='1pt' priority='-21'/>
+                </condition>
             </condition>
             </scale>
         </macro>
@@ -1222,6 +1228,25 @@ For more information see http://www.cartotype.com.
             <repeatedSymbol fill='ncsgreen' opacity='0.8' gap='0' maxScale='1500000' path='#location-arrow'/>
         </if>
     </layer>
+    
+    <layer name='route/choice'>
+        <condition exp='_route:profile_name eqw "*cycl*"'>
+            <macro ref='route-highlight' color='ncsblue'/>
+        </condition>
+        <condition exp='_route:profile_name eqw "*ski*"'>
+            <macro ref='route-highlight' color='ncsblue+white'/>
+        </condition>
+        <condition exp='_route:profile_name eqw "*walk*" || _route:profile_name eqw "*hik*"'>
+            <macro ref='route-highlight' color='ncsgreen'/>
+        </condition>
+        <condition exp='_route:shortest == "true"'>
+            <macro ref='route-highlight' color='ncsred+0.3blue'/>
+        </condition>
+        <condition exp='1'>
+            <macro ref='route-highlight' color='ncsred+0.3yellow'/>
+        </condition>
+    </layer>
+
     <layer name='track'>
         <line fill='purple' width='0.5pt'/>
     </layer>
